@@ -1,0 +1,8 @@
+node_modules
+dist
+.vite
+*.local
+*.log
+design-qa.md
+src/data/generated-cases.json
+src/data/generated-meta.json

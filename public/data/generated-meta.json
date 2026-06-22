@@ -1,0 +1,227 @@
+{
+  "repository": "combined",
+  "sourceRepositories": [
+    {
+      "repo": "freestylefly/awesome-gpt-image-2",
+      "license": "MIT",
+      "imported": 505,
+      "rawRecords": 505,
+      "skippedDuplicates": 0
+    },
+    {
+      "repo": "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
+      "license": "CC0-1.0",
+      "imported": 647,
+      "rawRecords": 728,
+      "skippedDuplicates": 81
+    }
+  ],
+  "totalCases": 1152,
+  "rawPromptRecords": 1233,
+  "skippedDuplicates": 81,
+  "categories": [
+    {
+      "value": "Architecture & Spaces",
+      "count": 12,
+      "title": {
+        "en": "Architecture & Spaces",
+        "zh": "建筑与空间"
+      },
+      "description": {
+        "en": "Architecture renders, interiors, city maps, and spatial concepts.",
+        "zh": "建筑表现、室内空间、城市地图和空间概念。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/architecture.jpg"
+    },
+    {
+      "value": "Brand & Logos",
+      "count": 25,
+      "title": {
+        "en": "Brand & Logos",
+        "zh": "品牌与标志"
+      },
+      "description": {
+        "en": "Logos, identity systems, brand touchpoints, and campaign visuals.",
+        "zh": "Logo、VI、品牌触点和 Campaign 视觉系统。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/brand.jpg"
+    },
+    {
+      "value": "Characters & People",
+      "count": 47,
+      "title": {
+        "en": "Characters & People",
+        "zh": "人物与角色"
+      },
+      "description": {
+        "en": "Character design, pose references, cards, and 3D toys.",
+        "zh": "角色设定、动作参考、卡牌和 3D 玩具。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/character.jpg"
+    },
+    {
+      "value": "Charts & Infographics",
+      "count": 52,
+      "title": {
+        "en": "Charts & Infographics",
+        "zh": "图表与信息可视化"
+      },
+      "description": {
+        "en": "Infographics, knowledge maps, technical explainers, and structured diagrams.",
+        "zh": "信息图、知识图谱、技术解释与结构化图解。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/infographic.jpg"
+    },
+    {
+      "value": "Documents & Publishing",
+      "count": 10,
+      "title": {
+        "en": "Documents & Publishing",
+        "zh": "文档与出版物"
+      },
+      "description": {
+        "en": "White papers, manuals, encyclopedic plates, and publishing layouts.",
+        "zh": "白皮书、手册、百科图鉴和出版页设计。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/document.jpg"
+    },
+    {
+      "value": "History & Classical Themes",
+      "count": 16,
+      "title": {
+        "en": "History & Classical Themes",
+        "zh": "历史与古风题材"
+      },
+      "description": {
+        "en": "Classical scrolls, historical figures, traditional themes, and poetry visuals.",
+        "zh": "古风长卷、历史人物、传统题材和诗词画面。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/history.jpg"
+    },
+    {
+      "value": "Illustration & Art",
+      "count": 53,
+      "title": {
+        "en": "Illustration & Art",
+        "zh": "插画与艺术"
+      },
+      "description": {
+        "en": "Illustration, art styles, material experiments, and decorative images.",
+        "zh": "插画、艺术风格、材质实验和装饰画面。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/illustration.jpg"
+    },
+    {
+      "value": "Other Use Cases",
+      "count": 99,
+      "title": {
+        "en": "Other Use Cases",
+        "zh": "其他应用场景"
+      },
+      "description": {
+        "en": "Creative experiments, special tasks, mixed workflows, and practical cases.",
+        "zh": "创意实验、特殊任务、混合玩法和实用场景。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/other.jpg"
+    },
+    {
+      "value": "Photography & Realism",
+      "count": 244,
+      "title": {
+        "en": "Photography & Realism",
+        "zh": "摄影与写实"
+      },
+      "description": {
+        "en": "Portraits, phone photography, film texture, and commercial photography.",
+        "zh": "人像、手机纪实、胶片质感和商业摄影。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/photo.jpg"
+    },
+    {
+      "value": "Posters & Typography",
+      "count": 301,
+      "title": {
+        "en": "Posters & Typography",
+        "zh": "海报与排版"
+      },
+      "description": {
+        "en": "Event posters, covers, type-driven visuals, and strong layout compositions.",
+        "zh": "活动海报、封面、字体视觉和强排版画面。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/poster.jpg"
+    },
+    {
+      "value": "Products & E-commerce",
+      "count": 110,
+      "title": {
+        "en": "Products & E-commerce",
+        "zh": "商品与电商"
+      },
+      "description": {
+        "en": "Product shots, detail pages, packaging, selling points, and ads.",
+        "zh": "商品图、详情页、包装卖点和商业广告。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/product.jpg"
+    },
+    {
+      "value": "Scenes & Storytelling",
+      "count": 20,
+      "title": {
+        "en": "Scenes & Storytelling",
+        "zh": "场景与叙事"
+      },
+      "description": {
+        "en": "Storyboards, narrative scenes, livestream frames, and worldbuilding.",
+        "zh": "分镜、故事场景、直播画面和世界观叙事。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/scene.jpg"
+    },
+    {
+      "value": "UI & Interfaces",
+      "count": 163,
+      "title": {
+        "en": "UI & Interfaces",
+        "zh": "UI 与界面"
+      },
+      "description": {
+        "en": "Apps, websites, dashboards, social screenshots, and product interfaces.",
+        "zh": "App、网页、仪表盘、社媒截图与产品界面。"
+      },
+      "cover": "https://cdn.jsdelivr.net/gh/freestylefly/awesome-gpt-image-2@main/data/images/category-covers/ui.jpg"
+    }
+  ],
+  "styles": [
+    "3D",
+    "Architecture",
+    "Brand",
+    "Character",
+    "Characters",
+    "Charts",
+    "Classical",
+    "Documents",
+    "History",
+    "Illustration",
+    "Infographic",
+    "Other Use Cases",
+    "Photography",
+    "Poster",
+    "Product",
+    "Products",
+    "Realistic",
+    "Scenes",
+    "UI"
+  ],
+  "scenes": [
+    "Commerce",
+    "Creative",
+    "Education",
+    "Fashion",
+    "Food",
+    "History",
+    "Social",
+    "Story",
+    "Tech",
+    "Travel"
+  ],
+  "generatedAt": "2026-06-22T17:43:20.806Z"
+}
