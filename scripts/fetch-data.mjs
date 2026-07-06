@@ -159,6 +159,10 @@ function imageUrl(imagePath) {
   return `${imageBase}${imagePath}`;
 }
 
+function thumbnailUrl(id) {
+  return `thumbnails/cases/${id}.webp`;
+}
+
 function detectVariables(prompt) {
   return /\{argument name=/.test(String(prompt ?? ""));
 }
@@ -239,14 +243,16 @@ function parseEvoMarkdown(topicConfig, markdown) {
 
     const sourceUrl = sourceMatch?.[2] ?? authorMatch?.[2] ?? "";
     const title = sourceMatch?.[1] ?? markdownText(heading) ?? `${topicConfig.topic} case ${caseNumber}`;
+    const id = `evolink-${topicConfig.topic}-${caseNumber}`;
 
     records.push({
-      id: `evolink-${topicConfig.topic}-${caseNumber}`,
+      id,
       numericId: 100000 + records.length + caseNumber,
       title,
       prompt,
       promptPreview: preview(prompt, ""),
       imageUrl: normalizeEvoImageUrl(imageMatch?.[1] ?? ""),
+      thumbnailUrl: thumbnailUrl(id),
       category: topicConfig.category,
       styles: topicConfig.styles,
       scenes: topicConfig.scenes,
@@ -285,25 +291,30 @@ const categoryMeta = new Map(
   ]),
 );
 
-const normalizedCases = sourceData.cases.map((item) => ({
-  id: `freestylefly-${item.id}`,
-  numericId: item.id,
-  title: item.title || item.imageAlt || `Case ${item.id}`,
-  prompt: item.prompt ?? "",
-  promptPreview: preview(item.prompt, item.promptPreview),
-  imageUrl: imageUrl(item.image),
-  category: item.category ?? "Other Use Cases",
-  styles: Array.isArray(item.styles) ? item.styles : [],
-  scenes: Array.isArray(item.scenes) ? item.scenes : [],
-  tags: [...new Set([...(item.styles ?? []), ...(item.scenes ?? [])])],
-  sourceRepo: "freestylefly/awesome-gpt-image-2",
-  sourceLabel: item.sourceLabel ?? "",
-  sourceUrl: item.sourceUrl ?? "",
-  githubUrl: item.githubUrl ?? "",
-  license: "MIT",
-  hasVariables: detectVariables(item.prompt),
-  featured: Boolean(item.featured),
-}));
+const normalizedCases = sourceData.cases.map((item) => {
+  const id = `freestylefly-${item.id}`;
+
+  return {
+    id,
+    numericId: item.id,
+    title: item.title || item.imageAlt || `Case ${item.id}`,
+    prompt: item.prompt ?? "",
+    promptPreview: preview(item.prompt, item.promptPreview),
+    imageUrl: imageUrl(item.image),
+    thumbnailUrl: thumbnailUrl(id),
+    category: item.category ?? "Other Use Cases",
+    styles: Array.isArray(item.styles) ? item.styles : [],
+    scenes: Array.isArray(item.scenes) ? item.scenes : [],
+    tags: [...new Set([...(item.styles ?? []), ...(item.scenes ?? [])])],
+    sourceRepo: "freestylefly/awesome-gpt-image-2",
+    sourceLabel: item.sourceLabel ?? "",
+    sourceUrl: item.sourceUrl ?? "",
+    githubUrl: item.githubUrl ?? "",
+    license: "MIT",
+    hasVariables: detectVariables(item.prompt),
+    featured: Boolean(item.featured),
+  };
+});
 
 const evoMarkdownFiles = await Promise.all(
   evoTopics.map(async (topicConfig) => {

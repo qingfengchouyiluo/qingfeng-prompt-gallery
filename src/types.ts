@@ -5,6 +5,7 @@ export type PromptCase = {
   prompt: string;
   promptPreview: string;
   imageUrl: string;
+  thumbnailUrl?: string;
   category: string;
   styles: string[];
   scenes: string[];

@@ -9,20 +9,21 @@
     "dev": "vite --host 127.0.0.1",
     "prebuild": "npm run fetch:data",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "thumbs": "node scripts/generate-thumbnails.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^5.1.2",
     "lucide-react": "^0.561.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "vite": "^7.2.7"
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
     "@types/node": "^25.0.3",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "playwright": "^1.61.0",
+    "sharp": "^0.35.3",
     "typescript": "^5.9.3"
   }
 }

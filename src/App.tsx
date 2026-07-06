@@ -208,8 +208,14 @@ function repoLabel(repo: string) {
 function handleImageError(event: SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
 
-  if (!image.dataset.retrySource && image.src.includes("cdn.jsdelivr.net/gh/")) {
-    image.dataset.retrySource = "raw";
+  if (image.dataset.fullSrc && !image.dataset.usedFullImage) {
+    image.dataset.usedFullImage = "true";
+    image.src = image.dataset.fullSrc;
+    return;
+  }
+
+  if (!image.dataset.usedRawSource && image.src.includes("cdn.jsdelivr.net/gh/")) {
+    image.dataset.usedRawSource = "true";
     image.src = image.src.replace(
       /^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^@]+)@main\/(.+)$/,
       "https://raw.githubusercontent.com/$1/$2/main/$3",
@@ -784,7 +790,8 @@ function App() {
                   title={item.title}
                 >
                   <img
-                    src={item.imageUrl}
+                    src={item.thumbnailUrl || item.imageUrl}
+                    data-full-src={item.imageUrl}
                     alt={item.title}
                     loading={index < 8 ? "eager" : "lazy"}
                     fetchPriority={index < 8 ? "high" : "auto"}
@@ -998,7 +1005,8 @@ function App() {
                         title={item.title}
                       >
                         <img
-                          src={item.imageUrl}
+                          src={item.thumbnailUrl || item.imageUrl}
+                          data-full-src={item.imageUrl}
                           alt={item.title}
                           loading="lazy"
                           decoding="async"
