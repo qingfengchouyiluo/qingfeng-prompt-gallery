@@ -786,7 +786,8 @@ function App() {
                   <img
                     src={item.imageUrl}
                     alt={item.title}
-                    loading={index < 18 ? "eager" : "lazy"}
+                    loading={index < 8 ? "eager" : "lazy"}
+                    fetchPriority={index < 8 ? "high" : "auto"}
                     decoding="async"
                     onLoad={() => markImageLoaded(item.id)}
                     onError={handleImageError}

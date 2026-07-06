@@ -601,12 +601,12 @@ a {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background: var(--surface-soft);
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  opacity: 1;
+  transition: filter 0.22s ease;
 }
 
-.imageButton.loaded img {
-  opacity: 1;
+.imageButton:not(.loaded) img {
+  filter: saturate(0.92);
 }
 
 img.imageFallback {
@@ -802,12 +802,12 @@ img.imageFallback {
   max-height: calc(100vh - 112px);
   border-radius: 7px;
   object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  opacity: 1;
+  transition: filter 0.22s ease;
 }
 
-.lightboxImageWrap.loaded img {
-  opacity: 1;
+.lightboxImageWrap:not(.loaded) img {
+  filter: saturate(0.92);
 }
 
 .lightboxArrow {
@@ -975,12 +975,12 @@ img.imageFallback {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.22s ease;
+  opacity: 1;
+  transition: filter 0.22s ease;
 }
 
-.relatedStrip button.loaded img {
-  opacity: 1;
+.relatedStrip button:not(.loaded) img {
+  filter: saturate(0.92);
 }
 
 @media (max-width: 1320px) {
