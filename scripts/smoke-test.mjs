@@ -2,8 +2,9 @@ import { chromium } from "playwright";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } });
+const targetUrl = process.env.SMOKE_URL ?? "http://127.0.0.1:5174";
 
-await page.goto("http://127.0.0.1:5174", { waitUntil: "domcontentloaded" });
+await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
 await page.locator(".galleryCard").first().waitFor({ timeout: 15000 });
 
 const brandTitle = await page.locator(".brandCluster h1").innerText();
@@ -56,9 +57,14 @@ await page.locator(".lightboxPanel").waitFor({ state: "detached", timeout: 5000 
 
 await page.locator("input[type='search']").fill("");
 await page.waitForTimeout(200);
-await page.locator(".sourceToggle").filter({ hasText: "EvoLinkAI" }).click();
-await page.waitForTimeout(300);
-const sourceFilteredSummary = await page.locator(".resultSummary p").innerText();
+const sourceButtons = await page.locator(".sourceToggle").allTextContents();
+const nonAllSource = sourceButtons.find((label) => label.trim() && label.trim() !== "全部");
+let sourceFilteredSummary = "source filter skipped";
+if (nonAllSource) {
+  await page.locator(".sourceToggle").filter({ hasText: nonAllSource.trim() }).click();
+  await page.waitForTimeout(300);
+  sourceFilteredSummary = await page.locator(".resultSummary p").innerText();
+}
 
 await page.locator(".densityButton").first().click();
 await page.waitForTimeout(300);

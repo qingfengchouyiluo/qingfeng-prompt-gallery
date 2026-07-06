@@ -4,21 +4,29 @@
     {
       "repo": "freestylefly/awesome-gpt-image-2",
       "license": "MIT",
-      "imported": 505,
-      "rawRecords": 505,
+      "imported": 511,
+      "rawRecords": 511,
       "skippedDuplicates": 0
-    },
-    {
-      "repo": "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
-      "license": "CC0-1.0",
-      "imported": 647,
-      "rawRecords": 728,
-      "skippedDuplicates": 81
     }
   ],
-  "totalCases": 1152,
-  "rawPromptRecords": 1233,
-  "skippedDuplicates": 81,
+  "unavailableSources": [
+    {
+      "repo": "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
+      "reason": "The upstream repository is unavailable.",
+      "topics": [
+        "ad-creative",
+        "character",
+        "comparison",
+        "ecommerce",
+        "portrait",
+        "poster",
+        "ui"
+      ]
+    }
+  ],
+  "totalCases": 511,
+  "rawPromptRecords": 511,
+  "skippedDuplicates": 0,
   "categories": [
     {
       "value": "Architecture & Spaces",
@@ -35,7 +43,7 @@
     },
     {
       "value": "Brand & Logos",
-      "count": 25,
+      "count": 26,
       "title": {
         "en": "Brand & Logos",
         "zh": "品牌与标志"
@@ -48,7 +56,7 @@
     },
     {
       "value": "Characters & People",
-      "count": 47,
+      "count": 26,
       "title": {
         "en": "Characters & People",
         "zh": "人物与角色"
@@ -100,7 +108,7 @@
     },
     {
       "value": "Illustration & Art",
-      "count": 53,
+      "count": 55,
       "title": {
         "en": "Illustration & Art",
         "zh": "插画与艺术"
@@ -113,7 +121,7 @@
     },
     {
       "value": "Other Use Cases",
-      "count": 99,
+      "count": 28,
       "title": {
         "en": "Other Use Cases",
         "zh": "其他应用场景"
@@ -126,7 +134,7 @@
     },
     {
       "value": "Photography & Realism",
-      "count": 244,
+      "count": 74,
       "title": {
         "en": "Photography & Realism",
         "zh": "摄影与写实"
@@ -139,7 +147,7 @@
     },
     {
       "value": "Posters & Typography",
-      "count": 301,
+      "count": 81,
       "title": {
         "en": "Posters & Typography",
         "zh": "海报与排版"
@@ -152,7 +160,7 @@
     },
     {
       "value": "Products & E-commerce",
-      "count": 110,
+      "count": 38,
       "title": {
         "en": "Products & E-commerce",
         "zh": "商品与电商"
@@ -178,7 +186,7 @@
     },
     {
       "value": "UI & Interfaces",
-      "count": 163,
+      "count": 73,
       "title": {
         "en": "UI & Interfaces",
         "zh": "UI 与界面"
@@ -223,5 +231,5 @@
     "Tech",
     "Travel"
   ],
-  "generatedAt": "2026-06-22T17:43:20.806Z"
+  "generatedAt": "2026-07-06T16:40:14.889Z"
 }

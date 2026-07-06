@@ -306,18 +306,34 @@ const normalizedCases = sourceData.cases.map((item) => ({
 }));
 
 const evoMarkdownFiles = await Promise.all(
-  evoTopics.map(async (topicConfig) => ({
-    topicConfig,
-    markdown: await fetchText([
-      `https://api.github.com/repos/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/contents/cases/${topicConfig.topic}.md`,
-      `${evoBase}/cases/${topicConfig.topic}.md`,
-      `${evoRawBase}/cases/${topicConfig.topic}.md`,
-    ]),
-  })),
+  evoTopics.map(async (topicConfig) => {
+    try {
+      return {
+        topicConfig,
+        markdown: await fetchText([
+          `https://api.github.com/repos/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/contents/cases/${topicConfig.topic}.md`,
+          `${evoBase}/cases/${topicConfig.topic}.md`,
+          `${evoRawBase}/cases/${topicConfig.topic}.md`,
+        ]),
+        error: "",
+      };
+    } catch (error) {
+      return {
+        topicConfig,
+        markdown: "",
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  }),
 );
 
+const unavailableEvoTopics = evoMarkdownFiles.filter((item) => item.error);
+for (const item of unavailableEvoTopics) {
+  console.warn(`Skipped EvoLinkAI ${item.topicConfig.topic}: ${item.error.split("\n")[0]}`);
+}
+
 const evoCases = evoMarkdownFiles.flatMap(({ topicConfig, markdown }) =>
-  parseEvoMarkdown(topicConfig, markdown),
+  markdown ? parseEvoMarkdown(topicConfig, markdown) : [],
 );
 
 const dedupeKeys = new Set();
@@ -371,14 +387,27 @@ const meta = {
       rawRecords: normalizedCases.length,
       skippedDuplicates: 0,
     },
-    {
-      repo: "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
-      license: "CC0-1.0",
-      imported: evoCases.length - skippedDuplicates.length,
-      rawRecords: evoCases.length,
-      skippedDuplicates: skippedDuplicates.length,
-    },
+    ...(evoCases.length
+      ? [
+          {
+            repo: "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
+            license: "CC0-1.0",
+            imported: evoCases.length - skippedDuplicates.length,
+            rawRecords: evoCases.length,
+            skippedDuplicates: skippedDuplicates.length,
+          },
+        ]
+      : []),
   ],
+  unavailableSources: unavailableEvoTopics.length
+    ? [
+        {
+          repo: "EvoLinkAI/awesome-gpt-image-2-API-and-Prompts",
+          reason: "The upstream repository is unavailable.",
+          topics: unavailableEvoTopics.map((item) => item.topicConfig.topic),
+        },
+      ]
+    : [],
   totalCases: mergedCases.length,
   rawPromptRecords: normalizedCases.length + evoCases.length,
   skippedDuplicates: skippedDuplicates.length,
